@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-laut: #0B4F4A;
+  --color-laut-dalam: #083B37;
+  --color-laut-lembut: #E6F0EE;
+  --color-sapa: #FF7A45;
+  --color-sapa-gelap: #E86530;
+  --color-sapa-lembut: #FFF1EB;
+  --color-mentari: #FFC247;
+  --color-mentari-lembut: #FFF8E6;
+  --color-kanvas: #F2F7F5;
+  --color-permukaan: #FFFFFF;
+  --color-garis: #D9E6E2;
+  --color-garis-kuat: #BFD4CD;
+  --color-tinta: #12231F;
+  --color-tinta-lembut: #51645F;
+  --color-sukses: #15803D;
+  --color-sukses-lembut: #E8F5ED;
+  --color-peringatan: #B45309;
+  --color-peringatan-lembut: #FEF3E2;
+  --color-bahaya: #DC2626;
+  --color-bahaya-lembut: #FDECEC;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --radius-kontrol: 10px;
+  --radius-kartu: 16px;
+  --radius-panel: 24px;
+
+  --shadow-kartu: 0 1px 2px rgba(8, 59, 55, 0.05), 0 4px 12px rgba(8, 59, 55, 0.04);
+  --shadow-popover: 0 8px 28px rgba(8, 59, 55, 0.14), 0 2px 8px rgba(8, 59, 55, 0.06);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-tinta);
+    background-color: var(--color-kanvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-laut);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sapahadir-check-draw {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-check-draw {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: sapahadir-check-draw 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sapahadir-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-surface-in {
+  animation: sapahadir-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sapahadir-drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: sapahadir-drawer-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sapahadir-drawer-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-left {
+  animation: sapahadir-drawer-left 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom leaflet polish matching SapaHadir tokens */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  background: var(--color-kanvas);
+  z-index: 1;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-garis-kuat);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-tinta-lembut);
+}

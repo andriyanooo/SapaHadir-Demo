@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "SapaHadir — Absensi Karyawan",
+  "short_name": "SapaHadir",
+  "description": "Aplikasi absensi karyawan berbasis lokasi GPS dan swafoto langsung.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#083B37",
+  "theme_color": "#0B4F4A",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

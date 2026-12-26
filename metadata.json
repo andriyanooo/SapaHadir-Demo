@@ -1,0 +1,6 @@
+{
+  "name": "SapaHadir",
+  "description": "Aplikasi absensi karyawan berbasis lokasi GPS dan swafoto langsung untuk satu organisasi.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
